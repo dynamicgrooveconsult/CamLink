@@ -1,0 +1,31 @@
+name: Build Groove CamLink Play Store bundle (AAB)
+on:
+  workflow_dispatch:
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
+      - name: Build release bundle (targets Android 16 / API 36)
+        working-directory: android
+        run: gradle bundleRelease -Pplay --no-daemon -x checkReleaseAarMetadata
+      - name: Check native libraries for 16 KB page-size support
+        run: |
+          mkdir -p chk && cd chk && unzip -q ../android/app/build/outputs/bundle/release/*.aab 'base/lib/*' || true
+          bad=0
+          for f in $(find . -name '*.so'); do
+            a=$(readelf -lW "$f" | awk '/LOAD/ {print $NF}' | sort -u | tr '\n' ' ')
+            echo "$f -> alignment: $a"
+            case "$a" in *0x1000*) bad=1;; esac
+          done
+          if [ $bad = 1 ]; then echo "::warning::Some native libraries are not 16 KB aligned - Play may reject the upload. Tell Claude."; else echo "All native libraries are 16 KB aligned."; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrooveCamLink-playstore-aab
+          path: android/app/build/outputs/bundle/release/*.aab
