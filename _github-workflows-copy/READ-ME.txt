@@ -1,0 +1,2 @@
+These are copies of the build files from the hidden .github/workflows folder.
+If the hidden folder does not upload to GitHub, create the files by hand under .github/workflows/ and paste these contents.

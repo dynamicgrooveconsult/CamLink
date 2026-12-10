@@ -1,0 +1,6 @@
+pyvirtualcam>=0.11
+numpy
+segno
+
+# optional: NDI output (also needs the free NDI Tools runtime installed)
+# ndi-python
