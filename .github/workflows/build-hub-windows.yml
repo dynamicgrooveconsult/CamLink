@@ -1,0 +1,38 @@
+name: Build Groove CamLink Hub (Windows installer)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  hub:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install Python deps
+        run: pip install pyinstaller -r receiver/requirements.txt
+      - name: Package the hub with PyInstaller
+        run: >
+          pyinstaller --noconfirm --onedir --console --name GrooveHub --paths receiver
+          --hidden-import srtla_rec --hidden-import hub_ndi --hidden-import usbmux --hidden-import hub_control
+          --hidden-import hub_relay --hidden-import hub_tally --hidden-import groove_receiver
+          --hidden-import pyvirtualcam --collect-submodules pyvirtualcam --hidden-import numpy --hidden-import segno --collect-all segno
+          receiver/groove_hub.py
+      - name: Bundle ffmpeg (LGPL build with SRT) and adb
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-x
+          Copy-Item (Get-ChildItem ffmpeg-x -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName dist\GrooveHub\ffmpeg.exe
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath dist\GrooveHub
+          dist\GrooveHub\ffmpeg.exe -hide_banner -protocols | Select-String "srt"
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\GrooveHub.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrooveCamLinkHub-Setup
+          path: installer/output/GrooveCamLinkHub-Setup.exe

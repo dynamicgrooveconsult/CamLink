@@ -1,0 +1,9 @@
+{
+  "cameras": [
+    { "name": "Wide",   "method": "wifi",       "phone": "192.168.1.50" },
+    { "name": "Close",  "method": "usb-ios" },
+    { "name": "Stage",  "method": "usb",        "serial": "R58M12345AB" },
+    { "name": "Remote", "method": "srt-listen", "port": 9100, "passphrase": "change-me-please" },
+    { "name": "Roving", "method": "bonded",     "port": 5004, "latency": 1500, "vcam": true, "vcam_size": "1920x1080" }
+  ]
+}

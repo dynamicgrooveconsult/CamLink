@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yt_client_id" translatable="false">71234739597-7l09i3hk2sckp4dm0nqtt09484fp8827.apps.googleusercontent.com</string>
+    <string name="fb_app_id" translatable="false">1582241567271213</string>
+    <string name="fb_client_token" translatable="false">54ba37a35a007673f0ca1127cfea330e</string>
+</resources>
