@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp">
+    <FrameLayout android:id="@+id/itemPlay" android:layout_width="104dp" android:layout_height="60dp" android:background="@drawable/bg_preview" android:clickable="true" android:focusable="true">
+        <ImageView android:id="@+id/itemThumb" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:padding="4dp" android:src="@drawable/ic_play" android:tint="#FFFFFF" android:background="@drawable/bg_badge" android:importantForAccessibility="no"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/itemName" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="middle" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/itemMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/itemShare" android:layout_width="40dp" android:layout_height="40dp" android:padding="9dp" android:src="@drawable/ic_share" android:tint="@color/icon_grey" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Share"/>
+    <ImageView android:id="@+id/itemDelete" android:layout_width="40dp" android:layout_height="40dp" android:padding="9dp" android:src="@drawable/ic_trash" android:tint="@color/red_top" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Delete"/>
+</LinearLayout>

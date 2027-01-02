@@ -1,0 +1,38 @@
+name: GrooveCamLink
+options:
+  bundleIdPrefix: com.groove
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  libsrt:
+    url: https://github.com/HaishinKit/libsrt-xcframework.git
+    from: 1.5.7
+targets:
+  GrooveCamLink:
+    type: application
+    platform: iOS
+    sources: [GrooveCamLink]
+    dependencies:
+      - package: libsrt
+        product: libsrt
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Groove CamLink
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: Groove CamLink streams your camera to your PC or live-production software.
+        NSMicrophoneUsageDescription: Groove CamLink streams your microphone audio with the video.
+        NSLocalNetworkUsageDescription: Groove CamLink connects to your PC / OBS / vMix on the local network.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.groove.camlink
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        ENABLE_BITCODE: "NO"
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "2"
